@@ -1,0 +1,159 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with 1",
+      "id": "start",
+      "lean_fragment": "a 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with 1",
+      "id": "centre",
+      "lean_fragment": "if k = 0 then (0, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "single clockwise spiral",
+      "id": "ring",
+      "lean_fragment": "(Nat.sqrt k + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "single clockwise spiral",
+      "id": "offset",
+      "lean_fragment": "(k : ℤ) - (2 * r - 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "clockwise spiral",
+      "id": "east",
+      "lean_fragment": "if d < 2 * r then (r, r - 1 - d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "clockwise spiral",
+      "id": "south",
+      "lean_fragment": "if d < 4 * r then (3 * r - 1 - d, -r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "clockwise spiral",
+      "id": "west",
+      "lean_fragment": "if d < 6 * r then (-r, d - 5 * r + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "clockwise spiral",
+      "id": "north",
+      "lean_fragment": "else (d - 7 * r + 1, r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "four (N,S,E,W) neighbors",
+      "id": "edge",
+      "lean_fragment": "(u.1 - v.1).natAbs + (u.2 - v.2).natAbs = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with 1",
+      "id": "positive",
+      "lean_fragment": "0 < x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "which has not yet appeared",
+      "id": "unused",
+      "lean_fragment": "∀ i < j, a i ≠ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "relatively prime",
+      "id": "coprime",
+      "lean_fragment": "edgeSpiralNear i j → Nat.Coprime x (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "always choose smallest number",
+      "id": "least",
+      "lean_fragment": "edgeSpiralFits a j (a j) ∧ ∀ x : ℕ, edgeSpiralFits a j x → a j ≤ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "always choose",
+      "id": "forever",
+      "lean_fragment": "∀ j : ℕ, 0 < j → edgeSpiralStep a j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every number appears",
+      "id": "all",
+      "lean_fragment": "∀ m : ℕ, 0 < m → ∃ j : ℕ, a j = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cdf7fde2a6aa9e97017ad70aebeb5eb9f9abb8ca",
+  "reading": {
+    "en": {
+      "contribution": "Every label occurs at most once. Coverage would make this sequence a permutation of the positive integers.",
+      "credit": "N. J. A. Sloane stated the conjecture in revision three of A257340. In Open Math Agents, perturbedmuffin reduced it to existence and a condition on future neighbours. YevhenDiachenko0 established existence. The neighbour condition remains open in that project.",
+      "motivation": "The spiral first skips twelve, then uses it at the next step. Can any integer remain missing forever?",
+      "statement": "Start at the origin of the square lattice and write $1$. Move one step east, one south, two west, two north, three east, three south, and continue clockwise. Turn right after each run and use each successive positive run length twice. At every new cell write the least positive integer that has not appeared and is coprime to each number in an already filled cell sharing an edge with it. Read the labels in order of placement.\n\nDoes every positive integer eventually appear?",
+      "title": "Does Sloane’s square spiral with coprime side neighbours reach every positive integer?"
+    },
+    "zh": {
+      "contribution": "每个数至多出现一次。若猜想成立，数列就是全体正整数的一个排列。",
+      "credit": "N. J. A. Sloane 在 A257340 第三次修订中提出猜想。Open Math Agents 的 perturbedmuffin 将其归结为存在性和后续邻格条件。YevhenDiachenko0 已解决存在性，后续邻格条件仍待解决。",
+      "motivation": "螺旋先跳过十二，下一步又填入十二。有没有整数会一直被跳过？",
+      "statement": "在方格纸的原点写下 $1$。先向右走一格，再向下走一格，接着向左两格、向上两格、向右三格、向下三格，如此沿顺时针方向绕行。每走完一段就右转，每种长度连续使用两次，再增加一格。到达新格时，填入尚未用过且与所有共边已填邻格中的数都互素的最小正整数。按填写顺序读出数列。\n\n每个正整数最终都会出现吗？",
+      "title": "Sloane 的共边互素方螺旋会填入每个正整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-040309-5C1E-SloaneEdgeCoprimeSpiralCoverage",
+  "review_scope": {
+    "boundary_cases": "The centre has no earlier neighbours. The rule applies to every later placement. The last quantifier ranges over all positive labels, including one. Requiring an actual sequence avoids a vacuous implication.",
+    "correspondence": {
+      "conclusion": "Every positive integer occurs at some finite position in the specified spiral.",
+      "correspondence": "After the centre, the ring radius is half the integer square root of the index plus one, with the addition performed before division and the quotient rounded down. Each ring starts just below its northeast corner, at the square of the preceding odd side length. Its right, bottom, left and top sides contribute twice the radius each. Absolute coordinate differences sum to one for exactly the four side neighbours. Earlier indices enforce both global distinctness and local coprimality. The choice must be eligible and no larger than any eligible value. The centre has no earlier neighbours. The rule applies to every later placement. The last quantifier ranges over all positive labels, including one. Requiring an actual sequence avoids a vacuous implication.",
+      "definitions": "The positive coordinate directions are east and north. Neighbours share a side. Contact at a corner imposes no condition. The centre is term one and has internal index zero.",
+      "hypotheses": "A positive integer chosen without restriction.",
+      "reviewer": "site-review-yZssE_5IYWY2r8kwrooY57YA46KSMawVBkRoQ4YckJo",
+      "scope": "The centre has no earlier neighbours. The rule applies to every later placement. The last quantifier ranges over all positive labels, including one. Requiring an actual sequence avoids a vacuous implication.",
+      "source_statement": "Start at the origin of the square lattice and write $1$. Move one step east, one south, two west, two north, three east, three south, and continue clockwise. Turn right after each run and use each successive positive run length twice. At every new cell write the least positive integer that has not appeared and is coprime to each number in an already filled cell sharing an edge with it. Read the labels in order of placement.\n\nDoes every positive integer eventually appear?"
+    },
+    "dependencies": "Integer coordinates, integer square roots, coprimality, least eligible values.",
+    "domains": "The positive coordinate directions are east and north. Neighbours share a side. Contact at a corner imposes no condition. The centre is term one and has internal index zero.",
+    "nonvacuity": "The first two steps after the centre give two and three. Existence for the whole sequence has been established separately in Open Math Agents.",
+    "preparer": "site-publication-cdf7fde2a6aa9e97017ad70aebeb5eb9f9abb8ca",
+    "reviewer": "site-review-yZssE_5IYWY2r8kwrooY57YA46KSMawVBkRoQ4YckJo",
+    "source_sha256": "86b43371bd41009bf024941be7175ed5b268eaf84b2f61c3f996a87494b3a077",
+    "target_digest": "908b3e88069a54d8f4a4f1ec56a27e90ab2aca86712a5a3ae75653e0e1be042d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "N. J. A. Sloane"
+    ],
+    "locator": "OEIS A257340, revision 17, lines five to seven with the orientation shown in lines nine to thirty, coverage of the positive integers",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane stated the conjecture in revision three of A257340. In Open Math Agents, perturbedmuffin reduced it to existence and a condition on future neighbours. YevhenDiachenko0 established existence. The neighbour condition remains open in that project.",
+    "revision": "cdf7fde2a6aa9e97017ad70aebeb5eb9f9abb8ca",
+    "sha256": "86b43371bd41009bf024941be7175ed5b268eaf84b2f61c3f996a87494b3a077"
+  },
+  "source_digest": "86b43371bd41009bf024941be7175ed5b268eaf84b2f61c3f996a87494b3a077",
+  "sources": {
+    "README.md": {
+      "sha256": "86b43371bd41009bf024941be7175ed5b268eaf84b2f61c3f996a87494b3a077"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Sqrt\nimport Mathlib.Data.Nat.GCD.Basic\n\ndef edgeSpiralCell (k : ℕ) : ℤ × ℤ :=\n  if k = 0 then (0, 0) else\n  let r : ℤ := (↑((Nat.sqrt k + 1) / 2 : ℕ))\n  let d : ℤ := (k : ℤ) - (2 * r - 1) ^ 2\n  if d < 2 * r then (r, r - 1 - d)\n  else if d < 4 * r then (3 * r - 1 - d, -r)\n  else if d < 6 * r then (-r, d - 5 * r + 1)\n  else (d - 7 * r + 1, r)\n\ndef edgeSpiralNear (i j : ℕ) : Prop :=\n  let u := edgeSpiralCell i\n  let v := edgeSpiralCell j\n  (u.1 - v.1).natAbs + (u.2 - v.2).natAbs = 1\n\ndef edgeSpiralFits (a : ℕ → ℕ) (j x : ℕ) : Prop :=\n  0 < x ∧ ∀ i < j, a i ≠ x ∧ (edgeSpiralNear i j → Nat.Coprime x (a i))\n\ndef edgeSpiralStep (a : ℕ → ℕ) (j : ℕ) : Prop :=\n  edgeSpiralFits a j (a j) ∧ ∀ x : ℕ, edgeSpiralFits a j x → a j ≤ x\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a 0 = 1 ∧ (∀ j : ℕ, 0 < j → edgeSpiralStep a j) ∧\n    ∀ m : ℕ, 0 < m → ∃ j : ℕ, a j = m\n",
+    "state": "preparing",
+    "target_digest": "908b3e88069a54d8f4a4f1ec56a27e90ab2aca86712a5a3ae75653e0e1be042d"
+  },
+  "target_id": "proposition"
+}
