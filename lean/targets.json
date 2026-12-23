@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-040309-5C1E-SloaneEdgeCoprimeSpiralCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "908b3e88069a54d8f4a4f1ec56a27e90ab2aca86712a5a3ae75653e0e1be042d",
+      "source": {
+        "revision": "cdf7fde2a6aa9e97017ad70aebeb5eb9f9abb8ca",
+        "path": "README.md",
+        "sha256": "86b43371bd41009bf024941be7175ed5b268eaf84b2f61c3f996a87494b3a077",
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "OEIS A257340, revision 17, lines five to seven with the orientation shown in lines nine to thirty, coverage of the positive integers",
+        "prior_credit": "N. J. A. Sloane stated the conjecture in revision three of A257340. In Open Math Agents, perturbedmuffin reduced it to existence and a condition on future neighbours. YevhenDiachenko0 established existence. The neighbour condition remains open in that project."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start at the origin of the square lattice and write $1$. Move one step east, one south, two west, two north, three east, three south, and continue clockwise. Turn right after each run and use each successive positive run length twice. At every new cell write the least positive integer that has not appeared and is coprime to each number in an already filled cell sharing an edge with it. Read the labels in order of placement.\n\nDoes every positive integer eventually appear?",
+          "title": "Does Sloane’s square spiral with coprime side neighbours reach every positive integer?",
+          "value": "Every label occurs at most once. Coverage would make this sequence a permutation of the positive integers."
+        },
+        "zh": {
+          "statement": "在方格纸的原点写下 $1$。先向右走一格，再向下走一格，接着向左两格、向上两格、向右三格、向下三格，如此沿顺时针方向绕行。每走完一段就右转，每种长度连续使用两次，再增加一格。到达新格时，填入尚未用过且与所有共边已填邻格中的数都互素的最小正整数。按填写顺序读出数列。\n\n每个正整数最终都会出现吗？",
+          "title": "Sloane 的共边互素方螺旋会填入每个正整数吗？",
+          "value": "每个数至多出现一次。若猜想成立，数列就是全体正整数的一个排列。"
+        }
+      }
+    }
+  }
 }
